@@ -77,7 +77,7 @@ def main() -> None:
 
     with contextlib.redirect_stdout(io.StringIO()):
         gt = COCO(str(args.data / "annotations" / f"{args.split}.json"))
-    model = YOLO(args.weights)
+    model = YOLO(args.weights, task="detect")
     report = {
         "weights": args.weights.name, "split": args.split,
         "gpu": torch.cuda.get_device_name(0), "images": len(gt.imgs), "signs": len(gt.anns),

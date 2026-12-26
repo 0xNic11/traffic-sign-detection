@@ -1,0 +1,13 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "clip": "1280x720 video, 300 frames, 1280 px model input, tracking on, no display, no saving",
+  "note": "two runs each, alternating",
+  "pytorch": [
+    {"fps_end_to_end": 49.3, "latency_ms_median": 19.6, "latency_ms_p95": 25.2},
+    {"fps_end_to_end": 47.7, "latency_ms_median": 20.3, "latency_ms_p95": 26.0}
+  ],
+  "tensorrt": [
+    {"fps_end_to_end": 125.4, "latency_ms_median": 7.5, "latency_ms_p95": 10.4},
+    {"fps_end_to_end": 127.6, "latency_ms_median": 7.5, "latency_ms_p95": 9.5}
+  ]
+}

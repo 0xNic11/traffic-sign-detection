@@ -137,12 +137,13 @@ def main() -> None:
     args = p.parse_args()
 
     import torch  # imported late so --help stays fast
-    from ultralytics import YOLO
+    from ultralytics import YOLO, settings
 
     if not torch.cuda.is_available():
         raise SystemExit("An NVIDIA GPU with CUDA is required.")
     if not args.weights.exists():
         raise SystemExit(f"Weights not found: {args.weights}")
+    settings.update({"sync": False})  # no usage analytics
     model = YOLO(args.weights, task="detect")
     source, fps, live = open_source(args.source)
     voter, announced = LabelVoter(), {}

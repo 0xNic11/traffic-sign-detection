@@ -14,6 +14,16 @@ dependencies = [
     "pyyaml",
 ]
 
+[project.optional-dependencies]
+# TensorRT 11 needs nvidia-modelopt and its ~30 dependencies for half precision; 10 does not.
+tensorrt = [
+    "tensorrt-cu13==10.16.1.11",
+    "tensorrt-cu13-bindings==10.16.1.11",
+    "tensorrt-cu13-libs==10.16.1.11",
+    "onnx",
+    "onnxslim",
+]
+
 [dependency-groups]
 dev = ["pytest", "ruff"]
 
@@ -27,10 +37,18 @@ packages = ["src/tsd"]
 [tool.uv.sources]
 torch = { index = "pytorch-cu130" }
 torchvision = { index = "pytorch-cu130" }
+tensorrt-cu13 = { index = "nvidia" }
+tensorrt-cu13-bindings = { index = "nvidia" }
+tensorrt-cu13-libs = { index = "nvidia" }
 
 [[tool.uv.index]]
 name = "pytorch-cu130"
 url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
 explicit = true
 
 [tool.ruff]

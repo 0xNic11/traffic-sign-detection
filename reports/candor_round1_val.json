@@ -1,0 +1,517 @@
+{
+  "weights": "best.pt",
+  "split": "val",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "images": 2288,
+  "signs": 2680,
+  "runs": [
+    {
+      "input_size": 1280,
+      "latency_ms_median": 20.9,
+      "fps": 47.9,
+      "map50_95": 0.4853,
+      "map50": 0.6047,
+      "map75": 0.5771,
+      "map_small": 0.2835,
+      "map_medium": 0.5072,
+      "map_large": 0.6737,
+      "per_class": {
+        "chevron_left": {
+          "ap50_95": 0.5139,
+          "ap50": 0.6558,
+          "signs": 40
+        },
+        "no_right_turn_on_red": {
+          "ap50_95": 0.6089,
+          "ap50": 0.75,
+          "signs": 44
+        },
+        "chevron_right": {
+          "ap50_95": 0.4302,
+          "ap50": 0.5912,
+          "signs": 36
+        },
+        "construction_ahead": {
+          "ap50_95": 0.6623,
+          "ap50": 0.7953,
+          "signs": 26
+        },
+        "slippery_road": {
+          "ap50_95": 0.519,
+          "ap50": 0.6408,
+          "signs": 26
+        },
+        "roadworks": {
+          "ap50_95": 0.5808,
+          "ap50": 0.7407,
+          "signs": 24
+        },
+        "trail_crossing": {
+          "ap50_95": 0.6286,
+          "ap50": 0.7327,
+          "signs": 19
+        },
+        "reserved_lane": {
+          "ap50_95": 0.74,
+          "ap50": 0.8729,
+          "signs": 24
+        },
+        "yield": {
+          "ap50_95": 0.4591,
+          "ap50": 0.6197,
+          "signs": 22
+        },
+        "obstacle_delineator_right": {
+          "ap50_95": 0.3599,
+          "ap50": 0.5036,
+          "signs": 22
+        },
+        "obstacle_delineator_left": {
+          "ap50_95": 0.4766,
+          "ap50": 0.6735,
+          "signs": 22
+        },
+        "obstacle_delineator": {
+          "ap50_95": 0.4493,
+          "ap50": 0.6074,
+          "signs": 22
+        },
+        "shared_lane": {
+          "ap50_95": 0.6444,
+          "ap50": 0.7795,
+          "signs": 21
+        },
+        "trucks_rollover": {
+          "ap50_95": 0.4255,
+          "ap50": 0.5267,
+          "signs": 297
+        },
+        "no_entry": {
+          "ap50_95": 0.3773,
+          "ap50": 0.5213,
+          "signs": 32
+        },
+        "speed_limit_100": {
+          "ap50_95": 0.8124,
+          "ap50": 0.97,
+          "signs": 28
+        },
+        "speed_limit_90": {
+          "ap50_95": 0.4025,
+          "ap50": 0.5068,
+          "signs": 26
+        },
+        "speed_limit_80": {
+          "ap50_95": 0.4891,
+          "ap50": 0.5734,
+          "signs": 26
+        },
+        "speed_limit_70": {
+          "ap50_95": 0.6269,
+          "ap50": 0.755,
+          "signs": 27
+        },
+        "speed_limit_60": {
+          "ap50_95": 0.3809,
+          "ap50": 0.4731,
+          "signs": 26
+        },
+        "speed_limit_50": {
+          "ap50_95": 0.155,
+          "ap50": 0.1813,
+          "signs": 25
+        },
+        "speed_limit_40": {
+          "ap50_95": 0.5708,
+          "ap50": 0.6901,
+          "signs": 19
+        },
+        "speed_limit_30": {
+          "ap50_95": 0.3499,
+          "ap50": 0.3891,
+          "signs": 23
+        },
+        "speed_limit_20": {
+          "ap50_95": 0.2287,
+          "ap50": 0.3059,
+          "signs": 44
+        },
+        "keep_right": {
+          "ap50_95": 0.203,
+          "ap50": 0.2661,
+          "signs": 31
+        },
+        "roundabout": {
+          "ap50_95": 0.4956,
+          "ap50": 0.6202,
+          "signs": 26
+        },
+        "turn_left_ahead": {
+          "ap50_95": 0.6369,
+          "ap50": 0.749,
+          "signs": 43
+        },
+        "disabled_persons": {
+          "ap50_95": 0.3342,
+          "ap50": 0.4943,
+          "signs": 34
+        },
+        "no_pedestrians_or_bicycles": {
+          "ap50_95": 0.5291,
+          "ap50": 0.6491,
+          "signs": 25
+        },
+        "deer_crossing": {
+          "ap50_95": 0.7423,
+          "ap50": 0.9122,
+          "signs": 37
+        },
+        "turn_right_ahead": {
+          "ap50_95": 0.5417,
+          "ap50": 0.6724,
+          "signs": 29
+        },
+        "traffic_signal_warning": {
+          "ap50_95": 0.4927,
+          "ap50": 0.5689,
+          "signs": 24
+        },
+        "children": {
+          "ap50_95": 0.4134,
+          "ap50": 0.5292,
+          "signs": 19
+        },
+        "double_curve_first_left": {
+          "ap50_95": 0.5652,
+          "ap50": 0.7086,
+          "signs": 35
+        },
+        "traffic_merges_left": {
+          "ap50_95": 0.4044,
+          "ap50": 0.5366,
+          "signs": 39
+        },
+        "traffic_merges_right": {
+          "ap50_95": 0.6601,
+          "ap50": 0.8036,
+          "signs": 25
+        },
+        "no_u_turn": {
+          "ap50_95": 0.2639,
+          "ap50": 0.3691,
+          "signs": 24
+        },
+        "pedestrian_crossing": {
+          "ap50_95": 0.4909,
+          "ap50": 0.601,
+          "signs": 23
+        },
+        "gas_station": {
+          "ap50_95": 0.6602,
+          "ap50": 0.9824,
+          "signs": 24
+        },
+        "dual_lanes_right_turn_or_go_straight": {
+          "ap50_95": 0.7813,
+          "ap50": 0.9335,
+          "signs": 27
+        },
+        "no_pedestrians": {
+          "ap50_95": 0.4414,
+          "ap50": 0.5816,
+          "signs": 20
+        },
+        "road_narrows_right": {
+          "ap50_95": 0.3959,
+          "ap50": 0.4791,
+          "signs": 30
+        },
+        "parking_restriction": {
+          "ap50_95": 0.4463,
+          "ap50": 0.609,
+          "signs": 26
+        },
+        "playground": {
+          "ap50_95": 0.4942,
+          "ap50": 0.5745,
+          "signs": 24
+        },
+        "turn_right_warning": {
+          "ap50_95": 0.6879,
+          "ap50": 0.8334,
+          "signs": 24
+        },
+        "highway_exit": {
+          "ap50_95": 0.4972,
+          "ap50": 0.6316,
+          "signs": 18
+        },
+        "go_straight_or_turn_right-en": {
+          "ap50_95": 0.4146,
+          "ap50": 0.5436,
+          "signs": 22
+        },
+        "go_straight_or_turn_left-en": {
+          "ap50_95": 0.7097,
+          "ap50": 0.8222,
+          "signs": 16
+        },
+        "go_straight_or_turn_left-fr": {
+          "ap50_95": 0.7303,
+          "ap50": 0.9,
+          "signs": 29
+        },
+        "go_straight_or_turn_right-fr": {
+          "ap50_95": 0.6381,
+          "ap50": 0.7292,
+          "signs": 27
+        },
+        "no_left_turn": {
+          "ap50_95": 0.3147,
+          "ap50": 0.4214,
+          "signs": 36
+        },
+        "no_right_turn": {
+          "ap50_95": 0.3139,
+          "ap50": 0.3979,
+          "signs": 25
+        },
+        "one_way_right": {
+          "ap50_95": 0.1678,
+          "ap50": 0.2285,
+          "signs": 17
+        },
+        "one_way_left": {
+          "ap50_95": 0.2397,
+          "ap50": 0.3284,
+          "signs": 17
+        },
+        "straight_through_allowed": {
+          "ap50_95": 0.6842,
+          "ap50": 0.8512,
+          "signs": 37
+        },
+        "double_curve_first_right": {
+          "ap50_95": 0.5646,
+          "ap50": 0.7076,
+          "signs": 32
+        },
+        "stop-en": {
+          "ap50_95": 0.5865,
+          "ap50": 0.7018,
+          "signs": 38
+        },
+        "stop-fr": {
+          "ap50_95": 0.3206,
+          "ap50": 0.3643,
+          "signs": 11
+        },
+        "curve_right": {
+          "ap50_95": 0.6637,
+          "ap50": 0.7929,
+          "signs": 28
+        },
+        "curve_left": {
+          "ap50_95": 0.446,
+          "ap50": 0.5345,
+          "signs": 27
+        },
+        "added_lane_right": {
+          "ap50_95": 0.7269,
+          "ap50": 0.813,
+          "signs": 21
+        },
+        "added_lane_left": {
+          "ap50_95": 0.7469,
+          "ap50": 0.8653,
+          "signs": 6
+        },
+        "trucks_crossing_construction": {
+          "ap50_95": 0.4783,
+          "ap50": 0.5904,
+          "signs": 7
+        },
+        "uneven_road": {
+          "ap50_95": 0.5902,
+          "ap50": 0.7206,
+          "signs": 28
+        },
+        "bicycles_crossing": {
+          "ap50_95": 0.6826,
+          "ap50": 0.7929,
+          "signs": 30
+        },
+        "no_bicycles": {
+          "ap50_95": 0.4798,
+          "ap50": 0.6421,
+          "signs": 158
+        },
+        "speed_bump": {
+          "ap50_95": 0.6705,
+          "ap50": 0.8314,
+          "signs": 21
+        },
+        "stop_ahead": {
+          "ap50_95": 0.5695,
+          "ap50": 0.7302,
+          "signs": 22
+        },
+        "stop_ahead-fr": {
+          "ap50_95": 0.4545,
+          "ap50": 0.505,
+          "signs": 4
+        },
+        "text_warning": {
+          "ap50_95": 0.3154,
+          "ap50": 0.4066,
+          "signs": 21
+        },
+        "t_junction": {
+          "ap50_95": 0.5525,
+          "ap50": 0.6069,
+          "signs": 11
+        },
+        "complementary_speed_limit_80": {
+          "ap50_95": 0.5145,
+          "ap50": 0.5655,
+          "signs": 23
+        },
+        "complementary_speed_limit_60": {
+          "ap50_95": 0.4838,
+          "ap50": 0.579,
+          "signs": 20
+        },
+        "complementary_speed_limit_50": {
+          "ap50_95": 0.3594,
+          "ap50": 0.4603,
+          "signs": 38
+        },
+        "complementary_speed_limit_40": {
+          "ap50_95": 0.5671,
+          "ap50": 0.6586,
+          "signs": 13
+        },
+        "complementary_speed_limit_30": {
+          "ap50_95": 0.3696,
+          "ap50": 0.4257,
+          "signs": 7
+        },
+        "dead_end_bidirectional": {
+          "ap50_95": 0.4064,
+          "ap50": 0.4862,
+          "signs": 14
+        },
+        "dead_end_left": {
+          "ap50_95": 0.4778,
+          "ap50": 0.579,
+          "signs": 11
+        },
+        "dead_end_right": {
+          "ap50_95": 0.0595,
+          "ap50": 0.0698,
+          "signs": 4
+        },
+        "dead_end_generic": {
+          "ap50_95": 0.6983,
+          "ap50": 0.8165,
+          "signs": 20
+        },
+        "side_road_right": {
+          "ap50_95": 0.8159,
+          "ap50": 0.9612,
+          "signs": 20
+        },
+        "side_road_left": {
+          "ap50_95": 0.6489,
+          "ap50": 0.7635,
+          "signs": 35
+        },
+        "no_trucks": {
+          "ap50_95": 0.4173,
+          "ap50": 0.5651,
+          "signs": 17
+        },
+        "trucks_allowed": {
+          "ap50_95": 0.1856,
+          "ap50": 0.3907,
+          "signs": 8
+        },
+        "hospital": {
+          "ap50_95": 0.6666,
+          "ap50": 0.8741,
+          "signs": 20
+        },
+        "height_restriction": {
+          "ap50_95": 0.5948,
+          "ap50": 0.7436,
+          "signs": 21
+        },
+        "reduced_speed_limit": {
+          "ap50_95": 0.5693,
+          "ap50": 0.6337,
+          "signs": 11
+        },
+        "school_zone": {
+          "ap50_95": 0.6555,
+          "ap50": 0.8578,
+          "signs": 22
+        },
+        "no_parking": {
+          "ap50_95": 0.0456,
+          "ap50": 0.054,
+          "signs": 7
+        },
+        "no_stopping": {
+          "ap50_95": 0.0041,
+          "ap50": 0.0045,
+          "signs": 3
+        },
+        "parking": {
+          "ap50_95": 0.3046,
+          "ap50": 0.4846,
+          "signs": 15
+        },
+        "street_sign": {
+          "ap50_95": 0.028,
+          "ap50": 0.0656,
+          "signs": 11
+        },
+        "buses_allowed": {
+          "ap50_95": 0.0312,
+          "ap50": 0.2751,
+          "signs": 4
+        },
+        "stop-bi": {
+          "ap50_95": 0.2898,
+          "ap50": 0.3762,
+          "signs": 11
+        },
+        "crossroads": {
+          "ap50_95": 0.7637,
+          "ap50": 0.8956,
+          "signs": 36
+        },
+        "railroad_crossing": {
+          "ap50_95": 0.6017,
+          "ap50": 0.6953,
+          "signs": 23
+        },
+        "railroad_intersection": {
+          "ap50_95": 0.6611,
+          "ap50": 0.8244,
+          "signs": 16
+        },
+        "no_turns": {
+          "ap50_95": 0.1797,
+          "ap50": 0.2871,
+          "signs": 7
+        },
+        "bike_route": {
+          "ap50_95": 0.5145,
+          "ap50": 0.6797,
+          "signs": 24
+        }
+      }
+    }
+  ]
+}
