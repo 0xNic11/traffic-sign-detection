@@ -76,28 +76,66 @@ class FileSource:
 
 
 class LabelVoter:
-    """Give each tracked sign the label with the most confidence over its recent frames."""
+    """Name each tracked sign once its recent frames agree.
 
-    def __init__(self, window: int = 15, min_hits: int = 3, forget_after: int = 90):
+    Closer views count for more, because a distant sign is easy to misread. Until the sign is
+    large enough, one label clearly leads and one sighting was confident, it has no name. A name
+    changes only when another label clearly leads.
+    """
+
+    def __init__(self, window: int = 30, min_hits: int = 5, min_share: float = 0.7,
+                 min_size: float = 20, min_confidence: float = 0.5, forget_after: int = 90):
         self.history = defaultdict(lambda: deque(maxlen=window))
         self.last_seen: dict[int, int] = {}
+        self.names: dict[int, int] = {}
         self.min_hits = min_hits
+        self.min_share = min_share
+        self.min_size = min_size
+        self.min_confidence = min_confidence
         self.forget_after = forget_after
 
-    def update(self, track_id: int, cls: int, confidence: float, frame: int) -> int | None:
-        """Return the voted class, or None until the sign has been seen often enough."""
-        self.history[track_id].append((cls, confidence))
+    def update(self, track_id: int, cls: int, confidence: float, size: float,
+               frame: int) -> int | None:
+        """Add one sighting and return the sign's class, or None while it is still unclear.
+
+        `size` is the longer side of the box in pixels, scaled to a 1920-pixel-wide image.
+        """
+        history = self.history[track_id]
+        history.append((cls, confidence, size * size))
         self.last_seen[track_id] = frame
-        if len(self.history[track_id]) < self.min_hits:
-            return None
-        votes = Counter()
-        for voted, weight in self.history[track_id]:
-            votes[voted] += weight
-        return votes.most_common(1)[0][0]
+        sure = track_id in self.names or max(c for _, c, _ in history) >= self.min_confidence
+        if len(history) >= self.min_hits and size >= self.min_size and sure:
+            votes = Counter()
+            for voted, seen_confidence, area in history:
+                votes[voted] += seen_confidence * area
+            leader, weight = votes.most_common(1)[0]
+            if weight >= self.min_share * votes.total():
+                self.names[track_id] = leader
+        return self.names.get(track_id)
 
     def prune(self, frame: int) -> None:
         for track_id in [t for t, f in self.last_seen.items() if frame - f > self.forget_after]:
             del self.last_seen[track_id], self.history[track_id]
+            self.names.pop(track_id, None)
+
+
+def overlap(a, b) -> float:
+    """Intersection over union of two (x1, y1, x2, y2) boxes."""
+    width = min(a[2], b[2]) - max(a[0], b[0])
+    height = min(a[3], b[3]) - max(a[1], b[1])
+    if width <= 0 or height <= 0:
+        return 0.0
+    shared = width * height
+    return shared / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - shared)
+
+
+def one_box_per_sign(signs: list[tuple], limit: float = 0.5) -> list[tuple]:
+    """Of (track id, box, ...) entries that overlap, keep the one tracked the longest."""
+    kept: list[tuple] = []
+    for sign in sorted(signs, key=lambda s: s[0]):
+        if all(overlap(sign[1], other[1]) < limit for other in kept):
+            kept.append(sign)
+    return kept
 
 
 def open_source(source: str):
@@ -161,17 +199,21 @@ def main() -> None:
             )[0]
             boxes = result.boxes.cpu()
             ids = boxes.id.int().tolist() if boxes.id is not None else []
+            scale = 1920 / frame.image.shape[1]
+            named = []
             for track_id, box, cls, conf in zip(
                 ids, boxes.xyxy.tolist(), boxes.cls.int().tolist(), boxes.conf.tolist(),
                 strict=False,
             ):
-                voted = voter.update(track_id, cls, conf, frame.index)
-                if voted is None:
-                    continue
-                label = result.names[voted]
+                size = max(box[2] - box[0], box[3] - box[1]) * scale
+                name = voter.update(track_id, cls, conf, size, frame.index)
+                if name is not None:
+                    named.append((track_id, box, name, conf))
+            for track_id, box, name, conf in one_box_per_sign(named):
+                label = result.names[name]
                 draw(frame.image, box, f"{label} {conf:.0%}")
-                if events and announced.get(track_id) != voted:
-                    announced[track_id] = voted
+                if events and announced.get(track_id) != name:
+                    announced[track_id] = name
                     events.write(json.dumps({
                         "frame": frame.index, "track": track_id, "sign": label,
                         "confidence": round(conf, 3), "box": [round(v) for v in box]}) + "\n")
