@@ -34,8 +34,10 @@ def main() -> None:
         YOLO(args.resume).train(trainer=Trainer, resume=True)
         return
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    weights = Path("weights") / config.pop("model")
-    weights.parent.mkdir(exist_ok=True)
+    weights = Path(config.pop("model"))
+    if weights.parent == Path("."):  # a bare name is a pretrained model, downloaded on first use
+        weights = Path("weights") / weights
+        weights.parent.mkdir(exist_ok=True)
     project = str(Path("runs").resolve())
     YOLO(weights).train(trainer=Trainer, project=project, name=args.config.stem, **config)
 

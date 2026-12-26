@@ -1,0 +1,12 @@
+# Second round: continue from round one on more images with missing labels filled in
+# (python -m tsd.autolabel --weights runs/candor_yolo26s/weights/best.pt).
+model: runs/candor_yolo26s/weights/best.pt
+data: data/candor/data.yaml
+imgsz: 1280
+epochs: 16
+patience: 6
+batch: 6
+workers: 4
+seed: 0
+close_mosaic: 4
+fliplr: 0.0
