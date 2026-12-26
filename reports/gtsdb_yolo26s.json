@@ -1,0 +1,152 @@
+{
+  "weights": "last.pt",
+  "split": "test",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "images": 81,
+  "signs": 128,
+  "runs": [
+    {
+      "input_size": 1280,
+      "latency_ms_median": 17.9,
+      "fps": 55.8,
+      "map50_95": 0.6708,
+      "map50": 0.7589,
+      "map75": 0.7562,
+      "map_small": 0.6026,
+      "map_medium": 0.7687,
+      "map_large": 0.9,
+      "per_class": {
+        "Speed limit (30km/h)": {
+          "ap50_95": 0.6896,
+          "ap50": 0.8515,
+          "signs": 4
+        },
+        "Speed limit (50km/h)": {
+          "ap50_95": 0.5,
+          "ap50": 0.5,
+          "signs": 1
+        },
+        "Speed limit (60km/h)": {
+          "ap50_95": 0.2317,
+          "ap50": 0.2574,
+          "signs": 4
+        },
+        "Speed limit (70km/h)": {
+          "ap50_95": 0.505,
+          "ap50": 0.505,
+          "signs": 2
+        },
+        "Speed limit (80km/h)": {
+          "ap50_95": 0.4545,
+          "ap50": 0.505,
+          "signs": 6
+        },
+        "Speed limit (100km/h)": {
+          "ap50_95": 0.9232,
+          "ap50": 1.0,
+          "signs": 17
+        },
+        "Speed limit (120km/h)": {
+          "ap50_95": 0.6307,
+          "ap50": 0.6634,
+          "signs": 3
+        },
+        "No passing": {
+          "ap50_95": 0.8881,
+          "ap50": 1.0,
+          "signs": 4
+        },
+        "No passing for vehicles over 3.5 metric tons": {
+          "ap50_95": 0.8791,
+          "ap50": 0.9876,
+          "signs": 17
+        },
+        "Right-of-way at the next intersection": {
+          "ap50_95": 0.7091,
+          "ap50": 0.8317,
+          "signs": 6
+        },
+        "Priority road": {
+          "ap50_95": 0.8391,
+          "ap50": 1.0,
+          "signs": 9
+        },
+        "Yield": {
+          "ap50_95": 0.8715,
+          "ap50": 1.0,
+          "signs": 9
+        },
+        "Stop": {
+          "ap50_95": 0.9,
+          "ap50": 1.0,
+          "signs": 1
+        },
+        "No vehicles": {
+          "ap50_95": 0.9,
+          "ap50": 1.0,
+          "signs": 1
+        },
+        "Vehicles over 3.5 metric tons prohibited": {
+          "ap50_95": 0.1837,
+          "ap50": 0.1837,
+          "signs": 4
+        },
+        "No entry": {
+          "ap50_95": 0.8687,
+          "ap50": 0.9881,
+          "signs": 9
+        },
+        "General caution": {
+          "ap50_95": 0.9,
+          "ap50": 1.0,
+          "signs": 3
+        },
+        "Bumpy road": {
+          "ap50_95": 0.9,
+          "ap50": 1.0,
+          "signs": 1
+        },
+        "Slippery road": {
+          "ap50_95": 0.8,
+          "ap50": 1.0,
+          "signs": 1
+        },
+        "Road work": {
+          "ap50_95": 0.6327,
+          "ap50": 0.703,
+          "signs": 2
+        },
+        "Turn right ahead": {
+          "ap50_95": 0.9,
+          "ap50": 1.0,
+          "signs": 1
+        },
+        "Turn left ahead": {
+          "ap50_95": 0.2272,
+          "ap50": 0.2525,
+          "signs": 2
+        },
+        "Ahead only": {
+          "ap50_95": 0.45,
+          "ap50": 0.5,
+          "signs": 1
+        },
+        "Go straight or right": {
+          "ap50_95": 0.4,
+          "ap50": 0.5,
+          "signs": 1
+        },
+        "Keep right": {
+          "ap50_95": 0.8522,
+          "ap50": 0.9967,
+          "signs": 17
+        },
+        "Roundabout mandatory": {
+          "ap50_95": 0.404,
+          "ap50": 0.505,
+          "signs": 2
+        }
+      }
+    }
+  ]
+}

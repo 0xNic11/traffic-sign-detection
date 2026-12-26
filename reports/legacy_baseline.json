@@ -8,25 +8,25 @@
   "runs": [
     {
       "input_size": 512,
-      "map50_95": 0.4801,
-      "map50": 0.5909,
-      "map75": 0.5802,
-      "map_small": 0.3963,
-      "map_medium": 0.6294,
+      "map50_95": 0.5027,
+      "map50": 0.618,
+      "map75": 0.6073,
+      "map_small": 0.4414,
+      "map_medium": 0.6626,
       "map_large": 0.775,
-      "latency_ms_median": 28.1,
-      "fps": 35.6
+      "latency_ms_median": 27.0,
+      "fps": 37.1
     },
     {
       "input_size": 920,
-      "map50_95": 0.5059,
-      "map50": 0.6067,
-      "map75": 0.6067,
-      "map_small": 0.432,
-      "map_medium": 0.6388,
+      "map50_95": 0.5309,
+      "map50": 0.6378,
+      "map75": 0.6358,
+      "map_small": 0.4703,
+      "map_medium": 0.6811,
       "map_large": 0.825,
-      "latency_ms_median": 29.1,
-      "fps": 34.4
+      "latency_ms_median": 27.2,
+      "fps": 36.7
     }
   ]
 }

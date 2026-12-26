@@ -51,7 +51,7 @@ def predict(model: YOLO, gt: COCO, image_dir: Path, size: int) -> tuple[list[dic
         torch.cuda.synchronize()
         start = time.perf_counter()
         boxes = model.predict(
-            frame, imgsz=size, conf=0.001, max_det=100, device=0, half=True, verbose=False
+            frame, imgsz=size, conf=0.001, max_det=100, device=0, quantize=16, verbose=False
         )[0].boxes.cpu()
         torch.cuda.synchronize()
         if step >= 10:  # skip GPU warm-up

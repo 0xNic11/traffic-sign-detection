@@ -116,9 +116,11 @@ def draw(image, box, text: str) -> None:
     scale = max(image.shape[1] / 1920, 0.5)
     (width, height), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 2)
     top = y1 - height - base - 4 if y1 > height + base + 4 else y2
+    left = max(0, min(x1, image.shape[1] - width - 6))  # keep the label inside the frame
     cv2.rectangle(image, (x1, y1), (x2, y2), (60, 200, 60), 2)
-    cv2.rectangle(image, (x1, top), (x1 + width + 6, top + height + base + 4), (60, 200, 60), -1)
-    cv2.putText(image, text, (x1 + 3, top + height + 2), cv2.FONT_HERSHEY_SIMPLEX, scale,
+    cv2.rectangle(image, (left, top), (left + width + 6, top + height + base + 4),
+                  (60, 200, 60), -1)
+    cv2.putText(image, text, (left + 3, top + height + 2), cv2.FONT_HERSHEY_SIMPLEX, scale,
                 (0, 0, 0), 2, cv2.LINE_AA)
 
 
@@ -154,7 +156,7 @@ def main() -> None:
         while (frame := source.read()) is not None:
             result = model.track(
                 frame.image, persist=True, tracker="bytetrack.yaml", imgsz=args.imgsz,
-                conf=args.conf, device=0, half=True, verbose=False,
+                conf=args.conf, device=0, quantize=16, verbose=False,
             )[0]
             boxes = result.boxes.cpu()
             ids = boxes.id.int().tolist() if boxes.id is not None else []

@@ -99,7 +99,7 @@ def main() -> None:
     gt, names = load_ground_truth(args.data / "valid.csv", classes)
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     model = fasterrcnn_resnet50_fpn(
-        weights=None, weights_backbone=None, num_classes=len(classes))
+        weights=None, weights_backbone=None, num_classes=len(classes), box_score_thresh=0.001)
     model.load_state_dict(ckpt["model_state_dict"])
     model.cuda().eval()
 

@@ -50,3 +50,10 @@ def test_draw_handles_box_at_top_edge():
     image = np.zeros((100, 200, 3), np.uint8)
     draw(image, (5, 0, 40, 30), "stop-en 90%")
     assert image.any()
+
+
+def test_draw_shifts_label_left_at_right_edge():
+    image = np.zeros((200, 640, 3), np.uint8)
+    draw(image, (600, 100, 630, 130), "turn_right_ahead 90%")
+    label_row = image[90]
+    assert label_row[500].any()
