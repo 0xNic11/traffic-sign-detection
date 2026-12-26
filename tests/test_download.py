@@ -1,3 +1,4 @@
+import http.client
 import io
 import zipfile
 
@@ -6,7 +7,7 @@ import numpy as np
 import pytest
 
 from tsd.candor import Member, group_members, select_images, shrink
-from tsd.remote_zip import extract_member
+from tsd.remote_zip import extract_member, fetch_range
 
 
 @pytest.mark.parametrize("method", [zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED])
@@ -53,3 +54,18 @@ def test_select_images_skips_machine_labels_unless_requested():
     assert select_images(dataset, ["yield"], 10) == {"1.jpg", "3.jpg"}
     with pytest.raises(ValueError, match="unknown"):
         select_images(dataset, ["nope"], 10)
+
+
+def test_fetch_range_retries_when_connection_drops_mid_body(monkeypatch):
+    class Response(io.BytesIO):
+        status = 206
+
+    class DroppedResponse(Response):
+        def read(self, *args):
+            raise http.client.IncompleteRead(b"ab")
+
+    responses = [DroppedResponse(), Response(b"abcd")]
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: responses.pop(0))
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    assert fetch_range("https://example.test/a.zip", 0, 3) == b"abcd"
+    assert responses == []

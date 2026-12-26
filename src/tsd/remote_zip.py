@@ -1,5 +1,6 @@
 """Read selected members of a large remote zip using HTTP range requests."""
 
+import http.client
 import io
 import struct
 import time
@@ -31,7 +32,7 @@ def fetch_range(url: str, start: int, end: int, retries: int = 6) -> bytes:
                 raise
             retry_after = error.headers.get("Retry-After", "")
             delay = int(retry_after) if retry_after.isdigit() else 5 * 2**attempt
-        except OSError:
+        except (OSError, http.client.HTTPException):  # includes connections cut mid-body
             delay = 2 * 2**attempt
         if attempt < retries - 1:
             time.sleep(min(delay, 120))
