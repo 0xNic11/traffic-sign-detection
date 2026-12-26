@@ -4,8 +4,9 @@ data: data/candor/data.yaml
 imgsz: 1280
 epochs: 40
 patience: 10
-batch: 8
-workers: 6
+# Batch 8 spills out of 12 GB of GPU memory and trains several times slower.
+batch: 6
+workers: 4
 seed: 0
 close_mosaic: 8
 # Mirroring would turn "keep right" into "keep left".
