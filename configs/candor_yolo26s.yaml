@@ -1,0 +1,12 @@
+# Validation picks the best epoch; the test split is only used for the final score.
+model: yolo26s.pt
+data: data/candor/data.yaml
+imgsz: 1280
+epochs: 40
+patience: 10
+batch: 8
+workers: 6
+seed: 0
+close_mosaic: 8
+# Mirroring would turn "keep right" into "keep left".
+fliplr: 0.0

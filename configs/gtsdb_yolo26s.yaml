@@ -1,0 +1,11 @@
+# Same images as the 2023 Faster R-CNN. The final epoch is evaluated, as it was then.
+model: yolo26s.pt
+data: data/gtsdb/data.yaml
+imgsz: 1280
+epochs: 150
+batch: 8
+workers: 4
+seed: 0
+val: false
+# Mirroring would turn "keep right" into "keep left".
+fliplr: 0.0
