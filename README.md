@@ -106,7 +106,7 @@ docker run --rm --gpus all --ipc=host --user root \
 - **Stable names:** ByteTrack follows each sign, and its recent frames vote on the name, with
   closer views counting for more. A sign gets no name until it is large enough, one label clearly
   leads, and the model has been at least 50% sure once.
-- **One box per sign:** when two tracks cover the same sign, only the older one is shown.
+- **One box per sign:** when two tracks cover the same sign, only the more confident one is shown.
 - **Event log:** `--events` writes one JSON line per confirmed sign for use by other software.
 
 ## Reproduce the training

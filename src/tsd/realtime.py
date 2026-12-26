@@ -130,9 +130,9 @@ def overlap(a, b) -> float:
 
 
 def one_box_per_sign(signs: list[tuple], limit: float = 0.5) -> list[tuple]:
-    """Of (track id, box, ...) entries that overlap, keep the one tracked the longest."""
+    """Of (track id, box, class, confidence) entries that overlap, keep the most confident."""
     kept: list[tuple] = []
-    for sign in sorted(signs, key=lambda s: s[0]):
+    for sign in sorted(signs, key=lambda s: s[3], reverse=True):
         if all(overlap(sign[1], other[1]) < limit for other in kept):
             kept.append(sign)
     return kept

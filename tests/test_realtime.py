@@ -52,9 +52,13 @@ def test_voter_forgets_old_tracks():
     assert set(voter.history) == {2}
 
 
-def test_overlapping_boxes_become_one():
-    signs = [(8, (1, 1, 11, 11)), (3, (0, 0, 10, 10)), (9, (50, 50, 60, 60))]
-    assert [s[0] for s in one_box_per_sign(signs)] == [3, 9]
+def test_overlapping_boxes_keep_the_most_confident():
+    signs = [
+        (3, (0, 0, 10, 10), 5, 0.4),
+        (8, (1, 1, 11, 11), 6, 0.9),
+        (9, (50, 50, 60, 60), 5, 0.6),
+    ]
+    assert [s[0] for s in one_box_per_sign(signs)] == [8, 9]
 
 
 class FakeCamera:
