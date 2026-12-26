@@ -11,3 +11,4 @@ weights/
 *.onnx
 *.engine
 .env
+*.mp4
